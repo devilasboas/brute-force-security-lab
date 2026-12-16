@@ -1,0 +1,20 @@
+# Discos, estados e configurações locais
+*.vdi
+*.vmdk
+*.vbox*
+*.sav
+*.ova
+*.ovf
+*.iso
+Snapshots/
+Logs/
+# Evidências brutas e dados privados
+*.pcap*
+*.cap
+*.log
+.env*
+*.key
+*.pem
+wordlists/
+results/
+*.zip
