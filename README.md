@@ -2,13 +2,19 @@
 
 Projeto prático da DIO sobre segurança de autenticação em FTP, aplicações web e SMB. Montei um laboratório com Kali Linux e Metasploitable 2, analisei registros históricos de FTP e desenvolvi um [analisador em Python](auditoria_ftp/analisar.py) para identificar falhas repetidas em dados sintéticos.
 
-**Progresso** · Infraestrutura validada, histórico de FTP analisado e regra de detecção testada com dados sintéticos. Os cenários web e SMB estão planejados.
+**Progresso** · Infraestrutura validada, histórico de FTP analisado e regra de detecção testada com dados sintéticos. Auditoria dos registros do Apache concluída. A análise de autenticação Web está em andamento e o cenário SMB está planejado.
 
 ## O que encontrei nos registros de FTP
 
 O arquivo do serviço continha dez eventos de 20 de maio de 2012. Sete eram conexões, uma era uma falha de autenticação e duas eram autenticações bem-sucedidas. O primeiro sucesso ocorreu sete segundos após a falha, no mesmo IP, mas **em outra conta**. Essa diferença orientou a escolha de agrupar os eventos por IP e conta.
 
 Também encontrei minhas próprias consultas administrativas ao procurar pelo nome do serviço no `auth.log`. Depois de excluir as linhas com `sudo:`, a busca por `vsftpd` retornou zero ocorrências no arquivo consultado. A cobertura desse arquivo para 2012 permanece desconhecida.
+
+## O que os 30 registros do Apache mostram
+
+As 30 respostas HTTP 200 eram de requisições `OPTIONS` com origem local e identificação de conexão interna. Os acessos se concentraram em cinco horários que coincidem com mensagens de encerramento controlado do Apache. O log operacional não exibe o fuso, por isso comparei os horários locais registrados.
+
+A amostra é compatível com atividade do próprio servidor. Para avaliar logins, ainda preciso de registros que indiquem o resultado da autenticação na aplicação.
 
 ## Como reproduzir a detecção em Python
 
@@ -69,6 +75,8 @@ Usei apenas o adaptador 1 de cada VM em modo Host-only. Mantive os demais desati
 6. [Auditoria de FTP](docs/06-auditoria-ftp.md) — sequência dos eventos, origem das mensagens e limites da correlação.
 7. [Detecção com Python](docs/07-deteccao-ftp.md) — janela móvel, classificação dos alertas e resultados dos testes.
 8. [Prevenção, detecção e resposta](docs/08-controles-ftp.md) — proteção do transporte, controle de acesso, triagem e mitigação.
+9. [Fundamentos da autenticação Web](docs/09-autenticacao-web.md) — fontes de evidência, inventário do Apache e integridade dos arquivos.
+10. [Auditoria dos registros do Apache](docs/10-auditoria-apache.md) — requisições internas, fusos horários e correlação com o encerramento do serviço.
 
 ## Recuperação da máquina virtual
 
@@ -80,4 +88,4 @@ Confirmei o boot automático, o funcionamento do teclado, o fuso horário, o end
 
 A instalação do Medusa consta no inventário. O projeto ainda não apresenta resultados de tentativas automatizadas de autenticação nem valida a coleta de novos eventos de FTP. Os controles do documento 08 são recomendações para avaliação. Imagens de disco, credenciais e capturas brutas de tráfego ficam fora do repositório.
 
-A próxima etapa é estudar quais registros permitem identificar falhas de autenticação em aplicações web. Depois, vou comparar esses sinais com os disponíveis em SMB e consolidar as recomendações de proteção.
+A próxima etapa é verificar quais eventos da aplicação permitem distinguir uma autenticação bem-sucedida de uma falha. Depois, vou comparar esses sinais com os disponíveis em SMB e consolidar as recomendações de proteção.
