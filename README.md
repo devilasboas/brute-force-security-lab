@@ -41,6 +41,19 @@ Usei apenas o adaptador 1 de cada VM em modo Host-only. Mantive os demais desati
 1. [Ambiente e configuração](docs/01-ambiente.md) — inventário, disco virtual, adaptadores e DHCP.
 2. [Validação e evidências](docs/02-validacao.md) — comandos, critérios, medidas e capturas.
 3. [Diagnóstico e recuperação](docs/03-recuperacao.md) — erros de registro, conflito de UUID e snapshots.
+4. [Recuperação do boot e diagnóstico do initramfs](docs/04-recuperacao-boot-initramfs.md) — investigação da falha de inicialização, recuperação pelo GRUB, preservação de evidências e validação de integridade com SHA-256.
+
+## Incidente técnico durante a preparação do ambiente
+
+Durante a reconfiguração do teclado brasileiro ABNT2 no Metasploitable 2, ocorreu uma falha na geração do initramfs que comprometeu a inicialização da máquina virtual.
+
+Realizei a investigação do incidente, comparei as imagens de inicialização, preservei os arquivos envolvidos e recuperei o sistema utilizando uma imagem anterior, com validação de integridade por SHA-256.
+
+Após a recuperação, validei a inicialização automática, as configurações de teclado, o fuso horário, a interface de rede e a integridade do backup dos registros de autenticação.
+
+**Status:** recuperação concluída. Causa raiz ainda não confirmada.
+
+[Consultar relatório técnico completo e evidências](docs/04-recuperacao-boot-initramfs.md)
 
 ## Próxima etapa
 
