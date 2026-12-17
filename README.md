@@ -44,6 +44,7 @@ Usei apenas o adaptador 1 de cada VM em modo Host-only. Mantive os demais desati
 4. [Recuperação do boot e diagnóstico do initramfs](docs/04-recuperacao-boot-initramfs.md) — investigação da falha de inicialização, recuperação pelo GRUB, preservação de evidências e validação de integridade com SHA-256.
 5. [Preparação e preservação dos registros de FTP](docs/05-preparacao-logs-ftp.md) — validação do ambiente, correção do fuso horário, análise dos registros históricos e verificação de integridade com SHA-256.
 6. [Auditoria e análise dos registros de autenticação FTP](docs/06-auditoria-ftp.md) — análise quantitativa e temporal dos eventos, correlação entre fontes de logs, identificação de falsos positivos e limitações da investigação.
+7. [Detecção de padrões suspeitos de autenticação com Python](docs/07-deteccao-ftp.md) — desenvolvimento de um analisador de eventos sintéticos, correlação por IP e usuário, classificação de alertas e validação com testes automatizados.
 
 ## Incidente técnico durante a preparação do ambiente
 
