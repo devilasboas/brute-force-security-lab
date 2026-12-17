@@ -42,6 +42,7 @@ Usei apenas o adaptador 1 de cada VM em modo Host-only. Mantive os demais desati
 2. [Validação e evidências](docs/02-validacao.md) — comandos, critérios, medidas e capturas.
 3. [Diagnóstico e recuperação](docs/03-recuperacao.md) — erros de registro, conflito de UUID e snapshots.
 4. [Recuperação do boot e diagnóstico do initramfs](docs/04-recuperacao-boot-initramfs.md) — investigação da falha de inicialização, recuperação pelo GRUB, preservação de evidências e validação de integridade com SHA-256.
+5. [Preparação e preservação dos registros de FTP](docs/05-preparacao-logs-ftp.md) — validação do ambiente, correção do fuso horário, análise dos registros históricos e verificação de integridade com SHA-256.
 
 ## Incidente técnico durante a preparação do ambiente
 
